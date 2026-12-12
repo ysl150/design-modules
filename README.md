@@ -11,9 +11,10 @@ WordPress to EmDash on Cloudflare, and its forms reach Xano through this service
 contact form passes Turnstile and an MX check in the Worker before the
 container wakes.
 
-<img src="docs/emdash-sign-in.png" alt="EmDash admin sign-in: Sign in with Passkey, or continue with an email link" width="480">
+<img src="docs/emdash-brand-studio.png" alt="The site's EmDash admin on the Customize page: CRM Sync's Brand Studio for the chalkdust brand, with embed instructions, the Look and Content tabs, and a live preview" width="800">
 
-The site's EmDash admin signs in with a passkey or an email link.
+The site's EmDash admin, Customize: CRM Sync's Brand Studio runs inside it as a plugin. Edit
+the look, publish, and the site's blocks pick it up.
 
 ## How it works
 
