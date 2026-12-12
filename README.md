@@ -4,6 +4,19 @@ An Axum (Tokio) service that forwards GET and POST requests to Xano endpoints,
 so a site can call Xano through one origin with CORS, a timeout, an API-group
 allowlist, and an optional cache.
 
+## In production
+
+[ChalkDust Consulting](https://chalkdust-emdash.yoonsunlee150.workers.dev/) moved off
+WordPress to EmDash on Cloudflare, and its forms reach Xano through this service: the
+contact form passes Turnstile and an MX check in the Worker before the
+container wakes.
+
+<img src="docs/emdash-sign-in.png" alt="EmDash admin sign-in: Sign in with Passkey, or continue with an email link" width="480">
+
+The site's EmDash admin signs in with a passkey or an email link.
+
+## How it works
+
     GET|POST /xano/{group}/{path}?{query}  ->  {XANO_BASE_URL}/api:{group}/{path}?{query}
     GET      /health
 
