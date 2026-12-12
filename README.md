@@ -12,6 +12,12 @@ publish, and the site's blocks pick it up.
 
 <img src="docs/emdash-brand-studio.png" alt="The site's EmDash admin on the Customize page: CRM Sync's Brand Studio for the chalkdust brand, with embed instructions, the Look and Content tabs, and a live preview" width="800">
 
+Its [design page](https://chalkdust-emdash.yoonsunlee150.workers.dev/design/) shows the brand
+applied to every UIkit component the site's blocks use: colours, type, buttons, alerts, cards,
+sections, forms and navigation.
+
+<img src="docs/design-page.png" alt="The site's design page: the Brand configurator header with Customize and theme.css buttons, brand colour swatches, the type scale, buttons and labels, and alerts, all in the ChalkDust orange and charcoal" width="800">
+
 The Xano routes in this repository (a sign-up form, and a contact form behind Turnstile and an
 MX check) are an example setup, not the site's live forms.
 
