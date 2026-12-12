@@ -4,17 +4,16 @@ An Axum (Tokio) service that forwards GET and POST requests to Xano endpoints,
 so a site can call Xano through one origin with CORS, a timeout, an API-group
 allowlist, and an optional cache.
 
-## In production
+## The site
 
-[ChalkDust Consulting](https://chalkdust-emdash.yoonsunlee150.workers.dev/) moved off
-WordPress to EmDash on Cloudflare, and its forms reach Xano through this service: the
-contact form passes Turnstile and an MX check in the Worker before the
-container wakes.
+[ChalkDust Consulting](https://chalkdust-emdash.yoonsunlee150.workers.dev/) moved off WordPress
+to EmDash on Cloudflare. Its admin runs CRM Sync's Brand Studio as a plugin: edit the look,
+publish, and the site's blocks pick it up.
 
 <img src="docs/emdash-brand-studio.png" alt="The site's EmDash admin on the Customize page: CRM Sync's Brand Studio for the chalkdust brand, with embed instructions, the Look and Content tabs, and a live preview" width="800">
 
-The site's EmDash admin, Customize: CRM Sync's Brand Studio runs inside it as a plugin. Edit
-the look, publish, and the site's blocks pick it up.
+The Xano routes in this repository (a sign-up form, and a contact form behind Turnstile and an
+MX check) are an example setup, not the site's live forms.
 
 ## How it works
 
