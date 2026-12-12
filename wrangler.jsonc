@@ -1,0 +1,30 @@
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"name": "design-modules",
+	"main": "worker/index.ts",
+	"compatibility_date": "2026-10-13",
+	"observability": { "enabled": true },
+	"vars": {
+		"XANO_BASE_URL": "https://other-instance.xano.io",
+		"XANO_ROUTES": "POST web/signup, POST your-instance.xano.io/crm/contact",
+		"ALLOWED_ORIGINS": "https://site.example.com",
+		"XANO_CACHE_SECONDS": "30",
+		"XANO_TIMEOUT_SECONDS": "15",
+		// Routes that need Turnstile + an MX-checked email before the container wakes.
+		// The widget's action is the route's last segment ("contact"). TURNSTILE_SECRET is a secret.
+		"TURNSTILE_ROUTES": "POST crm/contact",
+		"TURNSTILE_HOSTNAMES": "site.example.com"
+	},
+	"containers": [
+		{
+			"class_name": "XanoProxy",
+			"image": "./Dockerfile",
+			"instance_type": "lite",
+			"max_instances": 2
+		}
+	],
+	"durable_objects": {
+		"bindings": [{ "class_name": "XanoProxy", "name": "XANO_PROXY" }]
+	},
+	"migrations": [{ "tag": "v1", "new_sqlite_classes": ["XanoProxy"] }]
+}
